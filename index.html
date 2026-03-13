@@ -4,33 +4,133 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zoomミーティング 議事録</title>
-    <!-- GitHub Markdownのスタイルを適用するCSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.0/github-markdown.min.css">
+    <!-- Reveal.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+    
     <style>
-        body {
-            box-sizing: border-box;
-            min-width: 200px;
-            max-width: 980px;
-            margin: 0 auto;
-            padding: 45px;
+        /* プレミアム ネイビーカラー設定 */
+        :root {
+            --r-background-color: #0b1121;
+            --r-main-color: #f1f5f9;
+            --r-heading-color: #e2e8f0;
+            --r-linkColor: #38bdf8;
+            --r-linkColorHover: #7dd3fc;
+            --r-selection-background-color: #1e293b;
+            --r-main-font: 'Yu Gothic', 'Noto Sans JP', sans-serif;
+            --r-heading-font: 'Yu Gothic', 'Noto Sans JP', sans-serif;
         }
-        @media (max-width: 767px) {
-            body {
-                padding: 15px;
-            }
+
+        .reveal {
+            background: linear-gradient(135deg, #0b1121 0%, #172554 100%);
+            color: var(--r-main-color);
+            font-family: var(--r-main-font);
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--r-heading-color);
+            font-family: var(--r-heading-font);
+            text-transform: none;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.05em;
+        }
+
+        .reveal h1 { font-size: 2.2em; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        .reveal h2 { font-size: 1.6em; }
+        .reveal h3 { font-size: 1.3em; color: #cbd5e1; }
+
+        .reveal ul, .reveal ol {
+            list-style: none; 
+            padding-left: 0;
+        }
+        
+        .reveal li {
+            font-size: 28px;
+            margin-bottom: 18px;
+            padding-left: 28px;
+            position: relative;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+
+        .reveal li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 16px;
+            width: 8px;
+            height: 8px;
+            background-color: #38bdf8;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+        }
+
+        .reveal li li::before {
+            background-color: #94a3b8;
+            width: 6px;
+            height: 6px;
+            top: 17px;
+            box-shadow: none;
+        }
+
+        .reveal .slide-number {
+            color: #cbd5e1 !important;
+            background-color: rgba(15, 23, 42, 0.8) !important;
+            right: 30px !important;
+            bottom: 30px !important;
+            font-size: 20px !important;
+            padding: 10px 16px !important;
+            border-radius: 6px !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5) !important;
+        }
+
+        .reveal .slides section {
+            text-align: left;
+            padding: 40px;
+        }
+
+        .reveal strong {
+            color: #7dd3fc;
+            font-weight: 600;
         }
     </style>
 </head>
-<body class="markdown-body">
-    <div id="content"></div>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<body>
+    <div class="reveal">
+        <div class="slides" id="slide-container">
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/plugin/markdown/markdown.min.js"></script>
     <script>
-        // 議事録のMarkdownファイルを読み込んでHTMLに変換
         fetch('議事録_Zoom_ミーティング.md')
-            .then(response => response.text())
+            .then(res => res.text())
             .then(text => {
-                document.getElementById('content').innerHTML = marked.parse(text);
-            });
+                let processedText = text
+                    .replace(/^## /gm, '---\n## ')
+                    .replace(/^### /gm, '--\n### ');
+                
+                document.getElementById('slide-container').innerHTML = `
+                    <section data-markdown>
+                        <textarea data-template>
+${processedText}
+                        </textarea>
+                    </section>
+                `;
+                
+                Reveal.initialize({
+                    plugins: [ RevealMarkdown ],
+                    slideNumber: 'c/t',
+                    hash: true,
+                    center: false,
+                    transition: 'fade',
+                    width: 1100,
+                    height: 700,
+                    margin: 0.1
+                });
+            })
+            .catch(err => console.error(err));
     </script>
 </body>
 </html>
