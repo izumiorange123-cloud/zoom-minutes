@@ -9,20 +9,20 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
     
     <style>
-        /* プレミアム ネイビーカラー設定 */
+        /* プレミアム ベージュカラー設定 */
         :root {
-            --r-background-color: #0b1121;
-            --r-main-color: #f1f5f9;
-            --r-heading-color: #e2e8f0;
-            --r-linkColor: #38bdf8;
-            --r-linkColorHover: #7dd3fc;
-            --r-selection-background-color: #1e293b;
-            --r-main-font: 'Yu Gothic', 'Noto Sans JP', sans-serif;
-            --r-heading-font: 'Yu Gothic', 'Noto Sans JP', sans-serif;
+            --r-background-color: #faf7f2;
+            --r-main-color: #4a4036;
+            --r-heading-color: #5c4d3c;
+            --r-linkColor: #b88b58;
+            --r-linkColorHover: #cf9f69;
+            --r-selection-background-color: #e6e0d4;
+            --r-main-font: 'Yu Mincho', 'Noto Serif JP', serif;
+            --r-heading-font: 'Yu Mincho', 'Noto Serif JP', serif;
         }
 
         .reveal {
-            background: linear-gradient(135deg, #0b1121 0%, #172554 100%);
+            background: linear-gradient(135deg, #fdfbf7 0%, #f0ebd8 100%);
             color: var(--r-main-color);
             font-family: var(--r-main-font);
         }
@@ -31,13 +31,13 @@
             color: var(--r-heading-color);
             font-family: var(--r-heading-font);
             text-transform: none;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
             letter-spacing: 0.05em;
         }
 
-        .reveal h1 { font-size: 2.2em; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        .reveal h1 { font-size: 2.2em; padding-bottom: 20px; border-bottom: 1px solid rgba(92, 77, 60, 0.2); }
         .reveal h2 { font-size: 1.6em; }
-        .reveal h3 { font-size: 1.3em; color: #cbd5e1; }
+        .reveal h3 { font-size: 1.3em; color: #786a5a; }
 
         .reveal ul, .reveal ol {
             list-style: none; 
@@ -50,7 +50,7 @@
             padding-left: 28px;
             position: relative;
             line-height: 1.6;
-            color: #e2e8f0;
+            color: #4a4036;
         }
 
         .reveal li::before {
@@ -60,13 +60,13 @@
             top: 16px;
             width: 8px;
             height: 8px;
-            background-color: #38bdf8;
+            background-color: #b88b58;
             border-radius: 50%;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+            box-shadow: 0 0 8px rgba(184, 139, 88, 0.4);
         }
 
         .reveal li li::before {
-            background-color: #94a3b8;
+            background-color: #a89f91;
             width: 6px;
             height: 6px;
             top: 17px;
@@ -74,14 +74,15 @@
         }
 
         .reveal .slide-number {
-            color: #cbd5e1 !important;
-            background-color: rgba(15, 23, 42, 0.8) !important;
+            color: #5c4d3c !important;
+            background-color: rgba(240, 235, 216, 0.9) !important;
             right: 30px !important;
             bottom: 30px !important;
             font-size: 20px !important;
             padding: 10px 16px !important;
             border-radius: 6px !important;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.5) !important;
+            border: 1px solid #dcd4c6 !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05) !important;
         }
 
         .reveal .slides section {
@@ -90,7 +91,7 @@
         }
 
         .reveal strong {
-            color: #7dd3fc;
+            color: #b88b58;
             font-weight: 600;
         }
     </style>
